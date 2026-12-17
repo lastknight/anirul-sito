@@ -60,11 +60,13 @@ h1{font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-.028em;margin
 .film{padding-top:clamp(20px,2.5vw,36px);padding-bottom:0}
 .player{position:relative;aspect-ratio:16/9;background:#171513;border-radius:6px;overflow:hidden}
 .player video{position:absolute;inset:0;width:100%;height:100%;display:block}
-.player .btn{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);background:var(--brick);color:#fff!important;border:0;font:inherit;font-weight:700;cursor:pointer}
-.player .btn:hover{background:#141210}
-.player .btn[hidden]{display:none}
-@media(max-width:600px){.player{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}.player video{position:static;height:auto;aspect-ratio:16/9;border-radius:6px;background:#171513}.player .btn{position:static;margin-top:12px}}
-.player .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.snd{position:absolute;right:clamp(12px,1.8vw,22px);bottom:clamp(12px,1.8vw,22px);display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(20,18,16,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 14px/1 "Schibsted Grotesk",system-ui,sans-serif;letter-spacing:.01em;cursor:pointer;transition:background .2s,border-color .2s}
+.snd svg{width:18px;height:18px;flex:none}
+.snd:hover{background:var(--brick);border-color:var(--brick)}
+.snd:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.snd[hidden]{display:none}
+.snd .sm{display:none}
+@media(max-width:600px){.snd{top:8px;left:8px;right:auto;bottom:auto;height:30px;padding:0 11px 0 9px;font-size:12px;gap:6px}.snd svg{width:14px;height:14px}.snd .lg{display:none}.snd .sm{display:inline}}
 .stamp{position:absolute;right:16px;bottom:14px;border:3px solid var(--brick);color:var(--brick);font-weight:800;font-size:14px;padding:3px 10px;border-radius:4px;transform:rotate(-8deg);letter-spacing:.04em}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.024em;margin:0 0 16px;font-weight:800;max-width:20em}
@@ -130,7 +132,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section class="band film" aria-label="Anirul in due minuti"><div class="wrap">
   <div class="player">
     <video id="film" src="https://media.anirul.it/anirul-testa-v2-web.mp4" poster="https://media.anirul.it/anirul-testa-v2-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Come funziona Anirul, in due minuti"></video>
-    <button type="button" class="btn" id="audio">Guarda con l'audio</button>
+    <button type="button" class="snd" id="audio" aria-label="Guarda dall'inizio con l'audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg><span class="lg">Guarda con l'audio</span><span class="sm">Audio</span></button>
   </div>
 </div></section>
 
