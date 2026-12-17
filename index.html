@@ -57,6 +57,14 @@ h1{font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-.028em;margin
 .d2{right:0;top:3%;transform:rotate(.8deg)}
 .d3{right:2%;top:47%;transform:rotate(-.6deg)}
 .d4{left:3%;top:40%;transform:rotate(.4deg);border-top:6px solid var(--ink);z-index:2}
+.film{padding-top:clamp(20px,2.5vw,36px);padding-bottom:0}
+.player{position:relative;aspect-ratio:16/9;background:#171513;border-radius:6px;overflow:hidden}
+.player video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.player .btn{position:absolute;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);background:var(--brick);color:#fff!important;border:0;font:inherit;font-weight:700;cursor:pointer}
+.player .btn:hover{background:#141210}
+.player .btn[hidden]{display:none}
+@media(max-width:600px){.player{aspect-ratio:auto;overflow:visible;background:none;border-radius:0}.player video{position:static;height:auto;aspect-ratio:16/9;border-radius:6px;background:#171513}.player .btn{position:static;margin-top:12px}}
+.player .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .stamp{position:absolute;right:16px;bottom:14px;border:3px solid var(--brick);color:var(--brick);font-weight:800;font-size:14px;padding:3px 10px;border-radius:4px;transform:rotate(-8deg);letter-spacing:.04em}
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.024em;margin:0 0 16px;font-weight:800;max-width:20em}
@@ -118,6 +126,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <a class="logo" href="#"><i></i>Anirul</a>
   <div class="links"><a href="#problema">Criticità</a><a href="#cosa">Documenti</a><a href="#come">Metodo</a><a href="#domande">Domande</a><a class="btn" href="https://www.matteoflora.com/contatti/">Contatti</a></div>
 </div></nav>
+
+<section class="band film" aria-label="Anirul in due minuti"><div class="wrap">
+  <div class="player">
+    <video id="film" src="https://media.anirul.it/anirul-testa-v2-web.mp4" poster="https://media.anirul.it/anirul-testa-v2-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Come funziona Anirul, in due minuti"></video>
+    <button type="button" class="btn" id="audio">Guarda con l'audio</button>
+  </div>
+</div></section>
 
 <header class="band hero"><div class="wrap">
   <div>
@@ -255,6 +270,15 @@ const draw=()=>{
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" style="font-family:'Schibsted Grotesk',sans-serif">${o}</svg>`;
 };
 if(el){const ro=new ResizeObserver(draw);ro.observe(el);}
+}
+{
+const v=document.getElementById('film'),b=document.getElementById('audio');
+if(v&&b){
+  const muto=()=>{v.muted=true;v.loop=true;v.controls=false;b.hidden=false;};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+  b.addEventListener('click',()=>{v.currentTime=0;v.muted=false;v.loop=false;v.controls=true;b.hidden=true;v.play().catch(()=>{});});
+  v.addEventListener('ended',()=>{if(!v.loop){muto();v.currentTime=0;v.play().catch(()=>{});}});
+}
 }
 </script>
 </body>
