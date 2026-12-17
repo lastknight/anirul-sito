@@ -2,6 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#171513">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anirul</title>
 <meta name="claude:search" content="Vetrina di Anirul, applicazione a passi per il governo delle narrazioni e delle crisi. Racconta il problema, i documenti che si ottengono, il metodo a fermi con approvazione umana e le risposte alle obiezioni. Pagina pietra e nero con accenti mattone, documenti disegnati in apertura.">
@@ -20,8 +22,8 @@
    COLOUR pietra #e7e4df, inchiostro #141210, mattone #c8371e per timbri e fermi, carta bianca
    TYPE Schibsted Grotesk 800 per i titoli, 400 per il testo
    LAYOUT titolo e promessa a sinistra, ventaglio di documenti a destra; sul telefono titolo, documenti, pulsanti */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#57514a,#a39c93);--paper:light-dark(#fff,#24211e);--line:light-dark(#c9c3ba,#3a3530);--brick:light-dark(#c8371e,#ec5b40)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--mute:light-dark(#57514a,#a39c93);--paper:light-dark(#fff,#24211e);--line:light-dark(#c9c3ba,#3a3530);--brick:light-dark(#c8371e,#ec5b40)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -71,8 +73,8 @@ h1{font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-.028em;margin
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.024em;margin:0 0 16px;font-weight:800;max-width:20em}
 .lede{color:var(--mute);max-width:40em;margin:0 0 34px;font-size:18px}
-.dark{background:var(--ink);color:var(--bg)}
-.dark .lede,.dark .pain p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.dark{background:var(--paper);color:var(--ink)}
+.dark .lede,.dark .pain p{color:var(--mute)}
 .pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .pain{border-top:4px solid var(--brick);padding-top:16px}
 .pain h3{margin:0 0 6px;font-size:19px;line-height:1.25}
@@ -102,7 +104,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;letter-spacing:-.024em;marg
 .why p{margin:0;color:var(--mute);font-size:16px}
 .proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .big{font-size:clamp(64px,9vw,112px);font-weight:800;letter-spacing:-.04em;line-height:.95;color:var(--brick)}
-.big small{font-size:.32em;letter-spacing:-.01em;color:var(--bg);display:block;margin-top:10px;line-height:1.2}
+.big small{font-size:.32em;letter-spacing:-.01em;color:var(--ink);display:block;margin-top:10px;line-height:1.2}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .faq div{border-top:1px solid var(--line);padding:20px 0}
 .faq h3{margin:0 0 6px;font-size:19px}
@@ -117,9 +119,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){.hero .wrap,.proof{grid-template-columns:minmax(0,1fr)}.outs,.why,.faq{grid-template-columns:minmax(0,1fr)}.desk{height:460px;max-width:560px}}
 @media(max-width:760px){.links a:not(.btn){display:none}.track{grid-template-columns:minmax(0,1fr)}.track::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto}.stop{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;padding:0 0 22px}.stop h3{margin-top:6px}.out li{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:560px){.pains{grid-template-columns:minmax(0,1fr)}.desk{height:440px}.doc{width:78%;padding:16px}.d3{display:none}.d2{top:4%}.d4{top:46%}}
-.fig{position:relative;height:240px;margin-top:8px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.fig{position:relative;height:240px;margin-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.cap{font-size:14px;margin:14px 0 0;color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.cap{font-size:14px;margin:14px 0 0;color:color-mix(in srgb,var(--ink) 65%,transparent)}
 @media(max-width:1099px){.fig{height:820px}}
 </style>
 </head>
@@ -239,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {
 const ev=[
   {t:'Apertura',d:'Venti minuti di sola lettura'},
-  {t:'Triage',d:'Che crisi è'},
+  {t:'Gravità e urgenza',d:'Che crisi è'},
   {t:'Violazione dei dati',d:'Se ci sono dati personali',opt:1},
   {t:'Ascolto rapido',d:'Cosa circola, con la misura'},
   {t:'Diagnosi',d:'Di che cosa si è accusati'},
@@ -254,7 +256,7 @@ const ev=[
 ];
 const el=document.getElementById('clock');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ink='var(--bg)',mute='color-mix(in srgb,var(--bg) 62%,transparent)',red='var(--brick)';
+const ink='var(--ink)',mute='color-mix(in srgb,var(--ink) 62%,transparent)',red='var(--brick)';
 const lab=(x,y,a,e,i,short)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${mute}" font-size="13">${String(i+1).padStart(2,'0')}</text><text x="${x}" y="${y+21}" text-anchor="${a}" fill="${ink}" font-size="15" font-weight="700">${esc(e.t)}</text>`+(short?'':`<text x="${x}" y="${y+40}" text-anchor="${a}" fill="${mute}" font-size="13">${esc(e.d)}</text>`);
 const dot=(X,Y,e)=>e.opt?`<circle cx="${X}" cy="${Y}" r="6" fill="var(--ink)" stroke="${ink}" stroke-width="2" stroke-dasharray="3 3"/>`:`<circle cx="${X}" cy="${Y}" r="6" fill="${ink}"/><circle cx="${X+7}" cy="${Y-7}" r="4" fill="${red}"/>`;
 const draw=()=>{
